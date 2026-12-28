@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Crime</title>
+    <style>
+        :root{
+         color-scheme: light ;
+       --bg: #F5F3EF; --card: #FFFFFF; --field: #F5F3EF; --line: #C9B39A;
+  --text: #654536; --muted: #654536; --accent: #654536; --button-text: #F5F3EF;
+  --alert-bg: #FFFFFF; --alert-line: #A37B57;
+}
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 32px 16px;
+      font-family:Georgia, 'Times New Roman', Times, serif, -apple-system, "Segoe UI", sans-serif; line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+    }
+    main { max-width: 600px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border: 1px solid var(--accent);
+      border-radius: 99px; color: var(--accent); font-size: .8rem;
+    }
+     h1 { margin: 14px 0 6px; font-size: clamp(1.7rem, 6vw, 2.3rem); }
+    header p { margin: 0; color: var(--muted); }
+    .alert {
+      padding: 14px 16px; margin-bottom: 20px; border-radius: 12px;
+      border: 1px solid var(--alert-line); background: var(--alert-bg); font-size: .92rem;
+    }
+    a { color: var(--accent); }
+    form {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 18px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.12);
+    }
+    label { display: grid; gap: 6px; font-size: .9rem; color: var(--muted); align-content: start; }
+    .wide { grid-column: 1 / -1; }
+    input, select, textarea {
+      width: 100%; padding: 12px; font: inherit; font-size: 1rem; color: var(--text);
+      background: var(--field); border: 1px solid var(--line); border-radius: 10px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,209,197,.35);
+    }
+    textarea { resize: vertical; }
+    button {
+      padding: 14px; font: inherit; font-weight: 700; color: var(--button-text);
+      background: var(--accent); border: none; border-radius: 10px; cursor: pointer;
+    }
+    button:hover { filter: brightness(1.1); }
+    #message { margin: 0; text-align: center; color: var(--accent); }
+    #message:empty { display: none; }
+    @media (max-width: 520px) {
+      form { grid-template-columns: 1fr; padding: 18px; }
+    }
+
+    </style>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+    <nav>
+    <a href="home.html">HOME</a>
+    <a href="complaint.html">REPORT</a>
+    <a href="track.html">TRACK</a>
+    <a href="tips.html">TIPS</a>
+    </nav>
+    <main>
+        
+        <header>
+            <span class = "badge">Project</span>
+            <h1>Report a Cyber Crime</h1>
+            <p>Tell us what happened, one detail at a time.</p>
+        </header>
+         <div class="alert">
+            This is not a government or police site. Use test data only.<br>
+            Real fraud in India : Call <a href = "tel: 1930">1930</a> and your bank, or visit
+            <a href = "https://cybercrime.gov.in">cybercrime.gov.in</a>
+         </div>
+
+         <form id="complaintForm">
+      <label>Full name
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label>Phone number
+        <input type="tel" name="phone" pattern="[0-9]{10}" maxlength="10" placeholder="10 digits" required>
+      </label>
+      <label>Fraud type
+        <select name="fraud_type" required>
+          <option value="">Select one</option>
+          <option>UPI / bank fraud</option>
+          <option>Phishing</option>
+          <option>Hacked account</option>
+          <option>Online harassment</option>
+          <option>Identity theft</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Amount lost (₹)
+        <input type="number" name="amount" min="0" step="0.01" value="0" required>
+      </label>
+      <label class="wide">Date of incident
+        <input type="date" id="date" name="incident_date" required>
+      </label>
+      <label class="wide">What happened?
+        <textarea name="description" rows="5" placeholder="Describe the incident" required></textarea>
+      </label>
+      <button class="wide" type="submit">Submit complaint</button>
+      <p class="wide" id="message" role="status"></p>
+    </form>
+   </main>
+    
+</body>
+</html>

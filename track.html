@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Complaint</title>
+  <style>
+    body {
+      margin: 0; padding: 24px 16px; text-align: center;
+      font-family: system-ui, sans-serif; background: #F5F3EF; color: #654536;
+    }
+    nav { display: flex; justify-content: center; gap: 24px; margin-bottom: 20px; }
+    nav a { color: #654536; font-weight: bold; text-decoration: none; }
+    .box {
+      max-width: 420px; margin: auto; padding: 24px; background: #FFFFFF;
+      border-radius: 14px; border-top: 6px solid #86A8C5;
+    }
+    input, button {
+      width: 100%; box-sizing: border-box; padding: 12px; margin-top: 12px;
+      font: inherit; border-radius: 10px; border: 1px solid #C9B39A;
+    }
+    button { background: #654536; color: #F5F3EF; }
+  </style>
+</head>
+<body>
+    <link rel="stylesheet" href="style.css">
+  <nav>
+    <a href="home.html">HOME</a>
+    <a href="complaint.html">REPORT</a>
+    <a href="track.html">TRACK</a>
+    <a href="tips.html">TIPS</a>
+  </nav>
+
+  <div class="box">
+    <h1>Track Complaint</h1>
+    <label for="id">Enter your tracking ID</label>
+    <input type="text" id="id" placeholder="Example: CC-1001">
+    <button type="button">Check status</button>
+    <p>Demo only. Status search will be added later.</p>
+  </div>
+</body>
+</html>

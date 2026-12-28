@@ -1,0 +1,10 @@
+nav { display: flex; justify-content: center; gap: 48px; margin-bottom: 20px; }
+nav a { color: #654536; font-weight: bold; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+ul{
+    max-width: 500px;
+    margin: auto;
+    text-align: left;
+    line-height: 2;
+}
